@@ -1,0 +1,27 @@
+package com.nit.main;
+
+import java.util.Locale;
+
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+import com.nit.AppConfig.AppConfig;
+
+public class test {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+        AnnotationConfigApplicationContext ctx=new AnnotationConfigApplicationContext(AppConfig.class);
+        
+        Locale locales=new Locale("hi","IN");
+        
+        String Msg=ctx.getMessage("nit.Name",new String[] {},"erroe",locales);
+        String Msg2=ctx.getMessage("nit.Address",new String[] {},"error2",locales);
+        String Msg3=ctx.getMessage("nit.FavFood",new String[] {},"fooditem",locales);
+        
+        System.out.println(Msg + "" + Msg2 + " " + Msg3);
+    	ctx.close();
+	}
+
+	
+
+}

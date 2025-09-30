@@ -1,0 +1,17 @@
+package com.nit.AppConfig;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.support.ResourceBundleMessageSource;
+
+@Configuration
+public class AppConfig {
+
+	@Bean(name="MessageSource")
+	public ResourceBundleMessageSource createRDBMS() {
+         ResourceBundleMessageSource rbms=new ResourceBundleMessageSource();
+         rbms.setBasename("com/nit/commons/App");
+         return rbms;
+	}
+}
+

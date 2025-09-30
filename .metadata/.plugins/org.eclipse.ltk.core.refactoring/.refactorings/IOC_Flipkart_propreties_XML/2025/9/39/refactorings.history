@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;IOC_Flipkart_propreties_XML/src/main/java/com/nit/commons/info.propreties&apos; to &apos;info.properties&apos;" description="Rename resource &apos;info.propreties&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/main/java/com/nit/commons/info.propreties" name="info.properties" stamp="1758895661180" updateReferences="true"/>
+</session>

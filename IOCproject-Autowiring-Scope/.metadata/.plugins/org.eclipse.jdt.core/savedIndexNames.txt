@@ -1,0 +1,4 @@
+INDEX VERSION 1.134+C:\Users\Lenovo\eclipse-workspace\IOCproject-01Autowiring\.metadata\.plugins\org.eclipse.jdt.core
+1865797976.index
+1038858983.index
+2723365280.index

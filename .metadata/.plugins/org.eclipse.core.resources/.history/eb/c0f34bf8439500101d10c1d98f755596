@@ -1,0 +1,57 @@
+package com.nit.donations;
+
+import java.sql.*;
+import java.util.Scanner;
+
+public class donators {
+    // Database URL, username and password
+    static final String DB_URL = "jdbc:mysql://localhost:3306/donations";
+    static final String USER = "root";  // Replace with your DB username
+    static final String PASS = "Taqui@13";  // Replace with your DB password
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        try {
+            // Step 1: Load JDBC driver (optional for newer versions)
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // Step 2: Connect to the database
+            Connection conn = DriverManager.getConnection(DB_URL, USER, PASS);
+
+            // Step 3: Get donation details from user
+            System.out.print("Enter donor name: ");
+            String name = scanner.nextLine();
+
+            System.out.print("Enter email: ");
+            String email = scanner.nextLine();
+
+            System.out.print("Enter donation amount: ");
+            double amount = scanner.nextDouble();
+
+            // Step 4: Prepare SQL statement
+            String sql = "INSERT INTO donations (donor_name, email, amount) VALUES (?, ?, ?)";
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, name);
+            pstmt.setString(2, email);
+            pstmt.setDouble(3, amount);
+
+            // Step 5: Execute update
+            int rowsInserted = pstmt.executeUpdate();
+
+            if (rowsInserted > 0) {
+                System.out.println("Thank you for your donation!");
+            } else {
+                System.out.println("Failed to record donation.");
+            }
+
+            // Step 6: Close resources
+            pstmt.close();
+            conn.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            scanner.close();
+        }
+    }
+}
